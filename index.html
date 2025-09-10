@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ツボと氣 - インタラクティブガイド</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutral & Sage -->
+    <!-- Application Structure Plan: ユーザーが情報を段階的に理解できるよう、テーマ別の垂直スクロールレイアウトを採用しました。最初に「ツボとは何か？」という基本概念を提示し、次に「どんな効果があるのか？」という具体的なメリット、そして「どうやって押すのか？」という実践的な方法、最後に「注意すべきこと」という安全情報へと導きます。この流れは、学習者が新しい知識を習得する際の自然な思考プロセスに沿っており、情報の断片化を防ぎ、全体像の理解を促進します。各セクションは視覚的に区切られ、アイコンや色使いによって直感的な理解をサポートします。 -->
+    <!-- Visualization & Content Choices: レポートは定性的な情報のみで構成されているため、グラフではなく、アイコンとカードベースのレイアウトを多用して情報を視覚化しました。「ツボの基本」では、気・血・経絡という抽象的な概念をシンプルなHTML/CSSのダイアグラムで表現し、クリックで詳細が表示される対話性を加えています。「主な効果」「実践のポイント」「注意点」は、それぞれグリッドレイアウト内のカードに情報を整理し、一貫性のあるデザインで提示します。これにより、ユーザーは各項目を個別の情報単位として認識しやすくなり、比較や記憶が容易になります。SVGやMermaid JSは使用せず、Tailwind CSSとUnicodeアイコンのみで全ての視覚要素を構築しています。 -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #FDFBF8;
+            color: #3a3a3a;
+        }
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .btn-primary {
+            background-color: #347C7C;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #2a6363;
+        }
+        .section-title {
+            color: #2a6363;
+        }
+        .icon {
+            font-size: 2.5rem;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl sm:text-5xl font-bold section-title mb-2">ツボと氣</h1>
+            <p class="text-lg text-gray-600">あなたの心と体を癒す、東洋の知恵への第一歩。</p>
+        </header>
+
+        <main class="space-y-16">
+
+            <section id="what-is-tsubo">
+                <h2 class="text-3xl font-bold text-center mb-8 section-title">ツボ（経穴）とは？</h2>
+                <div class="max-w-3xl mx-auto card text-center">
+                    <p class="text-lg leading-relaxed mb-6">
+                        ツボ（経穴）は、東洋医学で「気（生命エネルギー）」と「血（栄養）」が通る道筋「経絡（けいらく）」の上に存在する、体の反応点であり治療点です。体の不調はツボに変化として現れ、逆にツボを刺激することで、その不調を和らげることができると考えられています。
+                    </p>
+                    <button id="detail-toggle-btn" class="btn btn-primary">「気・血・経絡」について詳しく見る</button>
+                    <div id="detail-content" class="hidden mt-8 text-left p-6 bg-stone-50 rounded-lg">
+                        <h3 class="font-bold text-xl mb-4 text-center section-title">概念の図解</h3>
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
+                            <div class="p-4 rounded-lg bg-white shadow-sm">
+                                <p class="text-2xl">気</p>
+                                <p class="text-sm text-gray-500">生命エネルギー</p>
+                            </div>
+                            <div class="text-2xl text-teal-600 font-mono">&rarr;</div>
+                            <div class="p-4 rounded-lg bg-white shadow-sm">
+                                <p class="text-2xl">血</p>
+                                <p class="text-sm text-gray-500">栄養・血液</p>
+                            </div>
+                            <div class="text-2xl text-teal-600 font-mono">&rarr;</div>
+                             <div class="p-4 rounded-lg bg-white shadow-sm relative">
+                                <p class="text-2xl">経絡</p>
+                                <p class="text-sm text-gray-500">気と血の通り道</p>
+                                <div class="absolute top-1/2 left-full ml-2 text-2xl text-red-500 font-bold" title="ツボ（経穴）">●</div>
+                            </div>
+                        </div>
+                        <p class="mt-6 text-gray-700">
+                            この図のように、「気」と「血」は体中に張り巡らされた「経絡」というルートを流れています。そして、そのルート上に点在するのが「ツボ」です。ツボは、体の内部の状態を映し出す鏡のような役割と、体のバランスを整えるスイッチのような役割を併せ持っています。
+                        </p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="effects">
+                <h2 class="text-3xl font-bold text-center mb-8 section-title">ツボ刺激の５つの主な効果</h2>
+                <p class="text-center text-gray-600 max-w-2xl mx-auto mb-10">ツボを刺激することは、体全体のバランスを整え、私たちが本来持っている力を引き出す手助けとなります。ここでは、代表的な5つの効果をご紹介します。</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+                    <div class="card text-center">
+                        <p class="icon mb-4">✨</p>
+                        <h3 class="text-lg font-bold mb-2">自然治癒力の促進</h3>
+                        <p class="text-gray-600 text-sm">体が本来持つ自己回復機能を高め、不調からの回復をサポートします。</p>
+                    </div>
+                    <div class="card text-center">
+                        <p class="icon mb-4">💧</p>
+                        <h3 class="text-lg font-bold mb-2">循環の改善</h3>
+                        <p class="text-gray-600 text-sm">血液やリンパの流れを促進し、老廃物の排出を助け、むくみや冷えを和らげます。</p>
+                    </div>
+                    <div class="card text-center">
+                        <p class="icon mb-4">🧘</p>
+                        <h3 class="text-lg font-bold mb-2">自律神経の調整</h3>
+                        <p class="text-gray-600 text-sm">心身の緊張とリラックスのバランスを整え、ストレスや不眠の緩和に繋がります。</p>
+                    </div>
+                    <div class="card text-center">
+                        <p class="icon mb-4">🩹</p>
+                        <h3 class="text-lg font-bold mb-2">鎮痛作用</h3>
+                        <p class="text-gray-600 text-sm">痛みの伝達を抑制する物質の分泌を促し、頭痛や肩こりなどの痛みを和らげます。</p>
+                    </div>
+                    <div class="card text-center">
+                        <p class="icon mb-4">🌿</p>
+                        <h3 class="text-lg font-bold mb-2">内臓機能の活性化</h3>
+                        <p class="text-gray-600 text-sm">特定のツボが対応する内臓の働きを整え、胃腸の不調などを改善します。</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="how-to">
+                <h2 class="text-3xl font-bold text-center mb-8 section-title">効果的なツボ押しのポイント</h2>
+                 <p class="text-center text-gray-600 max-w-2xl mx-auto mb-10">ツボ押しの効果を最大限に引き出すためには、いくつかのコツがあります。日々のセルフケアに以下のポイントを取り入れてみましょう。</p>
+                <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="card flex items-center gap-6">
+                        <p class="icon">👍</p>
+                        <div>
+                            <h3 class="text-lg font-bold mb-1">強さ</h3>
+                            <p class="text-gray-600">「痛気持ちいい」が基本。強く押せば効くわけではありません。</p>
+                        </div>
+                    </div>
+                    <div class="card flex items-center gap-6">
+                        <p class="icon">🌬️</p>
+                        <div>
+                            <h3 class="text-lg font-bold mb-1">呼吸</h3>
+                            <p class="text-gray-600">押す時に息を吐き、離す時に吸うとリラックス効果が高まります。</p>
+                        </div>
+                    </div>
+                    <div class="card flex items-center gap-6">
+                        <p class="icon">🔄</p>
+                        <div>
+                            <h3 class="text-lg font-bold mb-1">継続</h3>
+                            <p class="text-gray-600">1日数回、毎日続けることが大切です。</p>
+                        </div>
+                    </div>
+                    <div class="card flex items-center gap-6">
+                        <p class="icon">♨️</p>
+                        <div>
+                            <h3 class="text-lg font-bold mb-1">温める</h3>
+                            <p class="text-gray-600">お風呂上がりなど、体が温まっている時は血行が良く効果的です。</p>
+                        </div>
+                    </div>
+                     <div class="card flex items-center gap-6 md:col-span-2">
+                        <p class="icon">🙏</p>
+                        <div>
+                            <h3 class="text-lg font-bold mb-1">氣の活用</h3>
+                            <p class="text-gray-600">良いエネルギーをツボに送り込むイメージで行うと、さらに効果的です。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="precautions">
+                 <div class="bg-amber-50 rounded-lg p-8">
+                    <h2 class="text-3xl font-bold text-center mb-8 text-amber-800">大切な注意点</h2>
+                    <p class="text-center text-amber-700 max-w-2xl mx-auto mb-10">安全にツボ押しを行うために、以下の点には特に注意してください。自己判断に迷う場合は、専門家にご相談ください。</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white/80 p-6 rounded-lg text-center shadow-sm">
+                            <p class="text-3xl mb-3">🚫</p>
+                            <h3 class="font-bold text-amber-900 mb-2">刺激を避けるべき部位</h3>
+                            <p class="text-sm text-gray-700">感染症や怪我がある場所、リンパ節、大きな血管の上は避けてください。</p>
+                        </div>
+                        <div class="bg-white/80 p-6 rounded-lg text-center shadow-sm">
+                            <p class="text-3xl mb-3">🤰</p>
+                            <h3 class="font-bold text-amber-900 mb-2">妊娠中の方</h3>
+                            <p class="text-sm text-gray-700">一部のツボ（合谷、三陰交など）は刺激が強いため、特に注意が必要です。</p>
+                        </div>
+                        <div class="bg-white/80 p-6 rounded-lg text-center shadow-sm">
+                             <p class="text-3xl mb-3">🍻</p>
+                            <h3 class="font-bold text-amber-900 mb-2">食後・飲酒後</h3>
+                            <p class="text-sm text-gray-700">体に負担がかかるため、食後すぐや飲酒後のツボ押しは避けましょう。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        
+        <footer class="text-center mt-16 text-gray-500 text-sm">
+            <p>&copy; 2025 Tsubo Interactive Guide. この情報は健康維持を目的としたものであり、医療行為に代わるものではありません。</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleBtn = document.getElementById('detail-toggle-btn');
+            const detailContent = document.getElementById('detail-content');
+
+            toggleBtn.addEventListener('click', function() {
+                const isHidden = detailContent.classList.contains('hidden');
+                if (isHidden) {
+                    detailContent.classList.remove('hidden');
+                    toggleBtn.textContent = '閉じる';
+                } else {
+                    detailContent.classList.add('hidden');
+                    toggleBtn.textContent = '「気・血・経絡」について詳しく見る';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
